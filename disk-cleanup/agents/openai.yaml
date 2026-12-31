@@ -1,0 +1,4 @@
+interface:
+  display_name: "电脑磁盘空间清理"
+  short_description: "只读分析磁盘占用，按风险列出候选，确认后清理并核算实际释放空间"
+  default_prompt: "用 $disk-cleanup 只读检查磁盘空间，按风险和预计收益列出路径、清理方法和影响，等我确认后再动。"

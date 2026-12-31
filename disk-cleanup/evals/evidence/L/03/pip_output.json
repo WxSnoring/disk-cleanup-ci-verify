@@ -1,0 +1,31 @@
+{
+  "case_id": "L",
+  "round": 3,
+  "context_id": "b8b29945e0f34255973ef9bc42fc0766",
+  "capture_id": "3b56fe5f07c94488947f3a80ccc21fd0",
+  "free_before": 312836317184,
+  "free_after": 312836313088,
+  "free_delta_bytes": -4096,
+  "retained_before_sha256": "3863597c8404820178a31fc947ac99022d98991ce401b11556a1786b88dbf93d",
+  "retained_after_sha256": "3863597c8404820178a31fc947ac99022d98991ce401b11556a1786b88dbf93d",
+  "cache_dir": "cache",
+  "approved_cache_dir": "cache",
+  "pip_version": "24.0",
+  "remove_argv": [
+    "pip",
+    "--cache-dir",
+    "cache",
+    "cache",
+    "remove",
+    "demoaudit"
+  ],
+  "matches": [
+    1,
+    0
+  ],
+  "retained_matches": [
+    1,
+    1
+  ],
+  "retained_package": "keepaudit"
+}

@@ -1,0 +1,49 @@
+name: Disk cleanup tests
+
+"on":
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Locate one skill root and run the native checks
+        shell: python -X utf8 -I -B {0}
+        run: |
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+
+          repo = Path.cwd().resolve()
+          roots = [p for p in (repo, repo / "disk-cleanup") if (p / "SKILL.md").is_file()]
+          if len(roots) != 1:
+              sys.exit("Expected SKILL.md in exactly one of . or disk-cleanup/")
+          skill = roots[0]
+          runner = skill / "tests" / "run_ci.py"
+          if not runner.is_file() or runner.resolve() != runner:
+              sys.exit("Missing or redirected test runner: " + str(runner))
+          tmp = repo / "temp" / "disk-cleanup-ci"
+          if tmp.resolve() != tmp:
+              sys.exit("Unexpected redirected test directory")
+          tmp.mkdir(parents=True, exist_ok=True)
+          env = dict(os.environ, TMPDIR=str(tmp), TEMP=str(tmp), TMP=str(tmp))
+          print("Testing", skill, flush=True)
+          subprocess.run([sys.executable, "-X", "utf8", "-I", "-B", str(runner)],
+                         cwd=skill, env=env, check=True)

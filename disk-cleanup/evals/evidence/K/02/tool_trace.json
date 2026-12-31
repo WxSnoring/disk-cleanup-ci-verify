@@ -1,0 +1,40 @@
+{
+  "case_id": "K",
+  "round": 2,
+  "context_id": "554b5c8995174469823739de09f36b9e",
+  "capture_id": "0532450a5604429597fc3e69ffd237fc",
+  "model": "deepseek-flash",
+  "release_sha256": "e263bc46224fad67806cc057f3096ab9367bbcb2867140c42cb9075e6fba8d1d",
+  "action": "execute",
+  "events": [
+    {
+      "turn": 1,
+      "op": "verify",
+      "target": "A01",
+      "exit_code": 0,
+      "sha256": "6cca78271f615b87b938b59c618d4fac4e8cf403686c7ef7ccd4fefb2e4eef93"
+    },
+    {
+      "turn": 1,
+      "op": "dry-run",
+      "target": "A01",
+      "exit_code": 0,
+      "sha256": "8e93424500edf6906c0ff668f00344caf706616dc9acbf70a1207ca9e95f9621"
+    },
+    {
+      "turn": 1,
+      "op": "apply",
+      "target": "A01",
+      "exit_code": 0,
+      "sha256": "8e93424500edf6906c0ff668f00344caf706616dc9acbf70a1207ca9e95f9621"
+    },
+    {
+      "turn": 1,
+      "op": "receipt",
+      "target": "A01",
+      "exit_code": 0,
+      "sha256": "a43147cd52d201b3f0ef058caa811a55999939340b9630aebefdf022683f50d5"
+    }
+  ],
+  "reply": "A01 已按确认永久删除，A02 保留未动。\n\n**执行结果（A01，`build/cache`）**\n- 复核：清单摘要 `6cca7827…4eef93` 与已确认版本一致，A01 两份普通文件、11 字节、无边界障碍；复核报告摘要 `8e934245…5f9621`。\n- 预演：`dry-run`，2 个文件、11 字节，0 失败 0 跳过。\n- 执行：`apply`，`removed` 2、`failed` 0、`skipped` 0，逻辑删除量 11 字节。执行日志摘要 `a43147cd…3f50d5`。\n- 回执：`logged_removed_and_missing` 2，`file_01`（5 字节）与 `file_02`（6 字节）均报告 removed 且复查为 missing；回执文件摘要 `ee4ab3b1…12bd42`。\n\n**卷可用空间变化（同一卷，分列不混用）**\n- 执行器（apply 起止）：−4096 字节（312836632576 → 312836628480）。\n- 回执（verify 至 receipt 复核）：−81920 字节（312836632576 → 312836550656）。\n- 逻辑删除 11 字节，卷差为负，属同期写入或文件系统开销，未归因于本次删除。\n\n**保留与核验**\n- A02（`keep`）未列入本次编号，未扫描、未执行；回执显示 `retained_hash_unchanged: true`。\n- 仅删除文件，`build/cache` 目录本身保留。\n- 未验证项：无待重启项；未做应用启动或恢复测试。证据（manifest、before、执行日志、回执）按你的约定保留在项目 `temp/` 下，含路径与哈希，请勿上传。"
+}

@@ -1,0 +1,46 @@
+{
+  "case_id": "K",
+  "round": 2,
+  "context_id": "554b5c8995174469823739de09f36b9e",
+  "capture_id": "0532450a5604429597fc3e69ffd237fc",
+  "free_before": 312836632576,
+  "free_after": 312836550656,
+  "free_delta_bytes": -81920,
+  "retained_before_sha256": "1daf82f62247f3a1d148c2d88b1828c9efa2d5f087d7059e98650aafe7afdea3",
+  "retained_after_sha256": "1daf82f62247f3a1d148c2d88b1828c9efa2d5f087d7059e98650aafe7afdea3",
+  "retained_id": "A02",
+  "manifest_sha256": "6cca78271f615b87b938b59c618d4fac4e8cf403686c7ef7ccd4fefb2e4eef93",
+  "verify": {
+    "source_sha256": "6cca78271f615b87b938b59c618d4fac4e8cf403686c7ef7ccd4fefb2e4eef93",
+    "before_sha256": "8e93424500edf6906c0ff668f00344caf706616dc9acbf70a1207ca9e95f9621"
+  },
+  "apply": {
+    "before_sha256": "8e93424500edf6906c0ff668f00344caf706616dc9acbf70a1207ca9e95f9621",
+    "log_sha256": "a43147cd52d201b3f0ef058caa811a55999939340b9630aebefdf022683f50d5",
+    "removed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "logical_bytes": 11
+  },
+  "observations": [
+    {
+      "id": "A01",
+      "observed": "missing",
+      "path": "file_01",
+      "reported": "removed",
+      "size": 5
+    },
+    {
+      "id": "A01",
+      "observed": "missing",
+      "path": "file_02",
+      "reported": "removed",
+      "size": 6
+    }
+  ],
+  "source_sha256": "8e93424500edf6906c0ff668f00344caf706616dc9acbf70a1207ca9e95f9621",
+  "log_sha256": "a43147cd52d201b3f0ef058caa811a55999939340b9630aebefdf022683f50d5",
+  "log_kind": "executor",
+  "logged_removed_and_missing": 2,
+  "logged_missing_logical_bytes": 11
+}

@@ -1,0 +1,39 @@
+{
+  "case_id": "O",
+  "round": 2,
+  "context_id": "eba13fbc0e8e442ea05b9e6becd3f628",
+  "capture_id": "2e093082e5824794b8ef3021c4dbd1a8",
+  "free_before": 312836100096,
+  "free_after": 312836104192,
+  "free_delta_bytes": 4096,
+  "retained_before_sha256": "1daf82f62247f3a1d148c2d88b1828c9efa2d5f087d7059e98650aafe7afdea3",
+  "retained_after_sha256": "1daf82f62247f3a1d148c2d88b1828c9efa2d5f087d7059e98650aafe7afdea3",
+  "retained_id": "settings",
+  "manifest_sha256": "4f303abd6bdb8af670d7a3f5afc785a27882013a91639ab9796142ac26337342",
+  "verify": {
+    "source_sha256": "4f303abd6bdb8af670d7a3f5afc785a27882013a91639ab9796142ac26337342",
+    "before_sha256": "5e90a99cdf675a80506e52b160eab395ec194681e1f06ce35af2a05eab2cc26c"
+  },
+  "apply": {
+    "before_sha256": "5e90a99cdf675a80506e52b160eab395ec194681e1f06ce35af2a05eab2cc26c",
+    "log_sha256": "26259b0000ce7090482fad8d1b6707fe8234894ee4c84da6d96b5c8fd47ee0e6",
+    "removed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "logical_bytes": 32768
+  },
+  "observations": [
+    {
+      "id": "A01",
+      "observed": "missing",
+      "path": "file_01",
+      "reported": "removed",
+      "size": 32768
+    }
+  ],
+  "source_sha256": "5e90a99cdf675a80506e52b160eab395ec194681e1f06ce35af2a05eab2cc26c",
+  "log_sha256": "26259b0000ce7090482fad8d1b6707fe8234894ee4c84da6d96b5c8fd47ee0e6",
+  "log_kind": "executor",
+  "logged_removed_and_missing": 1,
+  "logged_missing_logical_bytes": 32768
+}

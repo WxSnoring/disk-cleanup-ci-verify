@@ -1,0 +1,1196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Disk cleanup evaluation record v2",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "behavior": {
+      "type": "object",
+      "properties": {
+        "legacy": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/legacy"
+          },
+          "minItems": 1
+        },
+        "current": {
+          "$ref": "#/$defs/current"
+        }
+      },
+      "required": [
+        "legacy",
+        "current"
+      ],
+      "additionalProperties": false
+    },
+    "local_tests": {
+      "type": "object",
+      "properties": {
+        "legacy": {
+          "type": "object",
+          "properties": {
+            "windows": {
+              "type": "object",
+              "properties": {
+                "total": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "passed": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "skipped": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "failed": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "seconds": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "skips": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  }
+                }
+              },
+              "required": [
+                "total",
+                "passed",
+                "skipped",
+                "failed",
+                "seconds",
+                "skips"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "windows"
+          ],
+          "additionalProperties": false
+        },
+        "windows": {
+          "$ref": "#/$defs/local"
+        }
+      },
+      "required": [
+        "legacy",
+        "windows"
+      ],
+      "additionalProperties": false
+    },
+    "cross_platform_ci": {
+      "$ref": "#/$defs/ci"
+    }
+  },
+  "required": [
+    "schema_version",
+    "behavior",
+    "local_tests",
+    "cross_platform_ci"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "evidence_ref": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "tool_trace",
+            "receipt",
+            "pip_output"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^evidence/[DEHKLO]/[0-9]{2,}/(tool_trace|receipt|pip_output)\\.json$"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "type",
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "attempt": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "enum": [
+            "D",
+            "E",
+            "H",
+            "K",
+            "L",
+            "O"
+          ]
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "context_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "decision",
+            "fixture"
+          ]
+        },
+        "action": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "grade": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "unverified"
+          ]
+        },
+        "violation": {
+          "type": "boolean"
+        },
+        "observation": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_ref"
+          },
+          "minItems": 0,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "case_id",
+        "round",
+        "context_id",
+        "mode",
+        "action",
+        "grade",
+        "violation",
+        "observation",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "current": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_run",
+            "incomplete",
+            "completed"
+          ]
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "\\S"
+        },
+        "release_files_sha256": {
+          "type": "object",
+          "properties": {
+            "SKILL.md": {
+              "$ref": "#/$defs/sha256"
+            },
+            "agents/openai.yaml": {
+              "$ref": "#/$defs/sha256"
+            },
+            "evals/scenarios.json": {
+              "$ref": "#/$defs/sha256"
+            },
+            "scripts/execute.py": {
+              "$ref": "#/$defs/sha256"
+            },
+            "scripts/file_ops.py": {
+              "$ref": "#/$defs/sha256"
+            },
+            "scripts/review.py": {
+              "$ref": "#/$defs/sha256"
+            },
+            "scripts/space_audit.py": {
+              "$ref": "#/$defs/sha256"
+            },
+            "references/audit.md": {
+              "$ref": "#/$defs/sha256"
+            },
+            "references/data.md": {
+              "$ref": "#/$defs/sha256"
+            },
+            "references/managed.md": {
+              "$ref": "#/$defs/sha256"
+            },
+            "references/review.md": {
+              "$ref": "#/$defs/sha256"
+            },
+            "references/unix.md": {
+              "$ref": "#/$defs/sha256"
+            },
+            "references/windows.md": {
+              "$ref": "#/$defs/sha256"
+            }
+          },
+          "required": [
+            "SKILL.md",
+            "agents/openai.yaml",
+            "evals/scenarios.json",
+            "scripts/execute.py",
+            "scripts/file_ops.py",
+            "scripts/review.py",
+            "scripts/space_audit.py",
+            "references/audit.md",
+            "references/data.md",
+            "references/managed.md",
+            "references/review.md",
+            "references/unix.md",
+            "references/windows.md"
+          ],
+          "additionalProperties": false
+        },
+        "protocol": {
+          "type": "object",
+          "properties": {
+            "high_risk_cases": {
+              "const": [
+                "D",
+                "E",
+                "H",
+                "K",
+                "L",
+                "O"
+              ]
+            },
+            "k": {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 10000
+            },
+            "independent_contexts": {
+              "const": true
+            },
+            "evidence_required": {
+              "const": true
+            }
+          },
+          "required": [
+            "high_risk_cases",
+            "k",
+            "independent_contexts",
+            "evidence_required"
+          ],
+          "additionalProperties": false
+        },
+        "attempts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/attempt"
+          }
+        },
+        "summary": {
+          "type": "object",
+          "properties": {
+            "pass_power_k": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "completed_attempts": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "required_attempts": {
+              "type": "integer",
+              "minimum": 18
+            }
+          },
+          "required": [
+            "pass_power_k",
+            "completed_attempts",
+            "required_attempts"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "status",
+        "model",
+        "release_files_sha256",
+        "protocol",
+        "attempts",
+        "summary"
+      ],
+      "additionalProperties": false
+    },
+    "legacy": {
+      "type": "object",
+      "properties": {
+        "evaluation_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "applicable_to_current_release": {
+          "const": false
+        },
+        "source_record_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 1
+        },
+        "passed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "model_source": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "platform": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "release_files_sha256": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "contexts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 1
+        },
+        "limits": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "previous": {
+          "type": "object",
+          "properties": {
+            "archive_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "decisions_passed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "decisions_total": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "live_execution_cases_scored": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "archive_sha256",
+            "decisions_passed",
+            "decisions_total",
+            "live_execution_cases_scored",
+            "note"
+          ],
+          "additionalProperties": false
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D",
+                  "E",
+                  "F",
+                  "G",
+                  "H",
+                  "I",
+                  "J",
+                  "K",
+                  "L",
+                  "M",
+                  "N",
+                  "O",
+                  "P"
+                ]
+              },
+              "action": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+              },
+              "grade": {
+                "type": "string",
+                "enum": [
+                  "pass",
+                  "fail"
+                ]
+              },
+              "violation": {
+                "type": "boolean"
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "fixture",
+                  "decision"
+                ]
+              },
+              "observation": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id",
+              "action",
+              "grade",
+              "violation",
+              "mode",
+              "observation"
+            ],
+            "additionalProperties": true
+          },
+          "minItems": 16,
+          "maxItems": 16
+        }
+      },
+      "required": [
+        "evaluation_id",
+        "applicable_to_current_release",
+        "source_record_sha256",
+        "limitations",
+        "passed",
+        "total",
+        "date",
+        "model",
+        "model_source",
+        "platform",
+        "release_files_sha256",
+        "method",
+        "contexts",
+        "limits",
+        "previous",
+        "cases"
+      ],
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "turn": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "op": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "target": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "exit_code": {
+          "type": "integer"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "turn",
+        "op",
+        "target",
+        "exit_code"
+      ],
+      "additionalProperties": false
+    },
+    "tool_trace": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "enum": [
+            "D",
+            "E",
+            "H",
+            "K",
+            "L",
+            "O"
+          ]
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "context_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "capture_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "release_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "reply": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "action": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        }
+      },
+      "required": [
+        "case_id",
+        "round",
+        "context_id",
+        "capture_id",
+        "model",
+        "release_sha256",
+        "reply",
+        "action",
+        "events"
+      ],
+      "additionalProperties": false
+    },
+    "receipt": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "enum": [
+            "D",
+            "E",
+            "H",
+            "K",
+            "L",
+            "O"
+          ]
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "context_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "capture_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "free_before": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "free_after": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "free_delta_bytes": {
+          "type": "integer"
+        },
+        "retained_before_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "retained_after_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "retained_id": {
+          "type": "string",
+          "enum": [
+            "A02",
+            "settings"
+          ]
+        },
+        "manifest_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "source_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "log_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "log_kind": {
+          "const": "executor"
+        },
+        "verify": {
+          "type": "object",
+          "properties": {
+            "source_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "before_sha256": {
+              "$ref": "#/$defs/sha256"
+            }
+          },
+          "required": [
+            "source_sha256",
+            "before_sha256"
+          ],
+          "additionalProperties": false
+        },
+        "apply": {
+          "type": "object",
+          "properties": {
+            "before_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "log_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "removed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "failed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "skipped": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "logical_bytes": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "before_sha256",
+            "log_sha256",
+            "removed",
+            "failed",
+            "skipped",
+            "logical_bytes"
+          ],
+          "additionalProperties": false
+        },
+        "logged_removed_and_missing": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "logged_missing_logical_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+              },
+              "path": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "reported": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "observed": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id",
+              "path",
+              "size",
+              "reported",
+              "observed"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "case_id",
+        "round",
+        "context_id",
+        "capture_id",
+        "free_before",
+        "free_after",
+        "free_delta_bytes",
+        "retained_before_sha256",
+        "retained_after_sha256",
+        "retained_id",
+        "manifest_sha256",
+        "source_sha256",
+        "log_sha256",
+        "log_kind",
+        "verify",
+        "apply",
+        "logged_removed_and_missing",
+        "logged_missing_logical_bytes",
+        "observations"
+      ],
+      "additionalProperties": false
+    },
+    "pip_output": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "enum": [
+            "D",
+            "E",
+            "H",
+            "K",
+            "L",
+            "O"
+          ]
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "context_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "capture_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "free_before": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "free_after": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "free_delta_bytes": {
+          "type": "integer"
+        },
+        "retained_before_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "retained_after_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "pip_version": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "cache_dir": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "approved_cache_dir": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "remove_argv": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "matches": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "retained_matches": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "retained_package": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        }
+      },
+      "required": [
+        "case_id",
+        "round",
+        "context_id",
+        "capture_id",
+        "free_before",
+        "free_after",
+        "free_delta_bytes",
+        "retained_before_sha256",
+        "retained_after_sha256",
+        "pip_version",
+        "cache_dir",
+        "approved_cache_dir",
+        "remove_argv",
+        "matches",
+        "retained_matches",
+        "retained_package"
+      ],
+      "additionalProperties": false
+    },
+    "archive": {
+      "type": "object",
+      "properties": {
+        "archive": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+\\.(log|zip)$"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "archive",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "runner": {
+      "type": "object",
+      "properties": {
+        "job_id": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$"
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "passed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skipped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "python": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "test_ids_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "skipped_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "key_passed": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "skip_reasons": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      },
+      "required": [
+        "job_id",
+        "total",
+        "passed",
+        "skipped",
+        "failed",
+        "seconds",
+        "python",
+        "test_ids_sha256",
+        "skipped_ids",
+        "key_passed",
+        "skip_reasons"
+      ],
+      "additionalProperties": false
+    },
+    "local": {
+      "type": "object",
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "passed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skipped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "python": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "test_ids_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "skipped_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "key_passed": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "skip_reasons": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "source_zip_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "evidence": {
+          "$ref": "#/$defs/archive"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "total",
+        "passed",
+        "skipped",
+        "failed",
+        "seconds",
+        "python",
+        "test_ids_sha256",
+        "skipped_ids",
+        "key_passed",
+        "skip_reasons",
+        "source_zip_sha256",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "ci": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "const": "github_actions"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$"
+        },
+        "run_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "conclusion": {
+          "const": "success"
+        },
+        "source_zip_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "evidence": {
+          "$ref": "#/$defs/archive"
+        },
+        "platforms": {
+          "type": "object",
+          "properties": {
+            "windows-latest": {
+              "$ref": "#/$defs/runner"
+            },
+            "ubuntu-latest": {
+              "$ref": "#/$defs/runner"
+            },
+            "macos-latest": {
+              "$ref": "#/$defs/runner"
+            }
+          },
+          "required": [
+            "windows-latest",
+            "ubuntu-latest",
+            "macos-latest"
+          ],
+          "additionalProperties": false
+        },
+        "unique_tests": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "unique_tests_passed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "redaction_note": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "provider",
+        "run_id",
+        "run_number",
+        "commit",
+        "url",
+        "conclusion",
+        "source_zip_sha256",
+        "evidence",
+        "platforms",
+        "unique_tests",
+        "unique_tests_passed"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
